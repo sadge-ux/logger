@@ -31,7 +31,7 @@ final class EventForwarder {
             HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint))
                     .timeout(Duration.ofSeconds(5))
                     .header("Content-Type", "application/json")
-                    .header("Authorization", "Bearer " + key)
+                    .header("x-mc-logger-key", key)
                     .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
             CLIENT.sendAsync(request, HttpResponse.BodyHandlers.discarding())

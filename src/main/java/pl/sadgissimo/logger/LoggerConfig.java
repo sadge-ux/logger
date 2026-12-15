@@ -19,7 +19,7 @@ final class LoggerConfig {
         try {
             Files.createDirectories(FILE.getParent());
             if (!Files.exists(FILE)) {
-                VALUES.setProperty("endpoint", "http://83.168.105.56:8765/minecraft-event");
+                VALUES.setProperty("endpoint", "http://83.168.105.56:8765/minecraft/events");
                 VALUES.setProperty("api_key", "CHANGE_ME_TO_A_LONG_RANDOM_SECRET");
                 try (OutputStream out = Files.newOutputStream(FILE)) {
                     VALUES.store(out, "Sadgissimo Logger - keep api_key private");

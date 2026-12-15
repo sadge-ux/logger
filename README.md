@@ -9,7 +9,7 @@ Server-side event forwarding mod for **Minecraft 1.21.1 / NeoForge 21.1.268**. P
 - Player dimension change
 - Server start / stop
 
-The mod sends JSON via HTTP POST to the Discord bot. The request includes an `Authorization: Bearer <api_key>` header.
+The mod sends JSON via HTTP POST to the Discord bot. The request includes an `x-mc-logger-key: <api_key>` header.
 
 ## Build on GitHub
 
@@ -40,10 +40,10 @@ On first startup, the mod creates:
 Edit it and restart the Minecraft server:
 
 ```properties
-endpoint=http://83.168.105.56:8765/minecraft-event
+endpoint=http://83.168.105.56:8765/minecraft/events
 api_key=CHANGE_ME_TO_A_LONG_RANDOM_SECRET
 ```
 
 Set `endpoint` to the bot API URL reachable from the Minecraft container. Set `api_key` to the same long random secret configured in the bot. Do not publish this secret in GitHub or share it publicly. Use HTTPS or restrict access to the API port with your host firewall/private container network where possible.
 
-**Important:** this repository contains the Minecraft mod only. The Discord bot must implement `POST /minecraft-event`, validate the bearer token, and process the event JSON. The mod does not create that endpoint by itself.
+**Important:** this repository contains the Minecraft mod only. The Discord bot must implement `POST /minecraft/events`, validate the `x-mc-logger-key` header, and process the event JSON. The mod does not create that endpoint by itself.
